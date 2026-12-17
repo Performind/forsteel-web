@@ -497,7 +497,7 @@ header .header-icon:hover, header .menu-toggle:hover { background: #3b3b3b; colo
 .mini-banner:hover .banner-arrow { background: var(--graphite); color: var(--dark-text); }
 
 .finder {
-  grid-template-columns: clamp(170px, 14vw, 200px) repeat(2, minmax(0, 1fr)) clamp(145px, 12vw, 170px);
+  grid-template-columns: clamp(170px, 14vw, 200px) minmax(290px, 1fr) minmax(0, 1fr) clamp(145px, 12vw, 170px);
   border: 0;
   background: var(--graphite);
   color: var(--dark-text);
@@ -510,10 +510,17 @@ header .header-icon:hover, header .menu-toggle:hover { background: #3b3b3b; colo
 .hero a:focus-visible, .finder button:focus-visible,
 .finder select:focus-visible, .selection-help a:focus-visible, footer a:focus-visible { outline-color: var(--dark-accent); }
 @media (max-width: 1000px) {
-  .finder { grid-template-columns: repeat(2, minmax(0, 1fr)) 145px; }
+  .finder { grid-template-columns: minmax(275px, 1fr) minmax(0, 1fr) 145px; }
 }
 @media (max-width: 700px) {
-  .finder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finder { grid-template-columns: minmax(275px, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 530px) {
+  .finder { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 350px) {
+  .finder { padding-inline: 12px; }
+  .finder select { padding-inline: 9px 26px; background-position: right 9px center; }
 }
 
 .category-directory { padding-block: clamp(28px, 3.6vw, 48px) clamp(34px, 4.1vw, 56px); }
@@ -589,7 +596,7 @@ a.category-entry:is(:hover, :focus-visible) .category-copy h3 { color: var(--rus
   padding: 8px;
   background: var(--catalog-paper);
 }
-.product[data-category="energy"] .product-image { background: #e8e8e8; }
+.product[data-category="electrical"] .product-image { background: #e8e8e8; }
 .product-image img { min-height: 0; padding: 0; mix-blend-mode: multiply; }
 .product-tags {
   --tag-gap: 4px;
@@ -956,7 +963,7 @@ img, .recommendation img {
 }
 :is(.category-photo, .product-image, .news-thumb) { background: none; }
 :is(.category-photo, .product-image, .news-thumb) img { mix-blend-mode: normal; }
-.product-image, .product[data-category="energy"] .product-image { background: #f7f7f7; }
+.product-image, .product[data-category="electrical"] .product-image { background: #f7f7f7; }
 .category-photo { padding: 0; }
 .news-thumb { padding: 0; }
 .product-image:hover img { transform: none; }
@@ -2179,7 +2186,27 @@ footer { background: #eee; color: #555; }
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" decoding="async">
   </a>
 </div>
-</div><aside class="recommendations"><h2>Nejprodávanější</h2><a class="recommendation fs-card" href="wireframe-produkt.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"><span><b class="fs-card-title">HSS SILVER Ø 18 × 30 mm</b><strong>315 Kč</strong><small>bez DPH / ks</small></span></a><a class="recommendation fs-card" href="https://www.forsteel.eu/ukosovaci-system-b22-zero-230v-vc-frezovaci-hlavy-desticek-3m-kabel/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"><span><b class="fs-card-title">B22 ZERO</b><strong>24 975 Kč</strong><small>bez DPH / ks</small></span></a><a class="recommendation fs-card" href="wireframe-produkt.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"><span><b class="fs-card-title">PÁSOVEC 100</b><strong>11 500 Kč</strong><small>bez DPH / ks</small></span></a><a class="recommendation fs-card" href="wireframe-produkt.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"><span><b class="fs-card-title">ALFRA RB 35 B + sada</b><strong>20 490 Kč</strong><small>bez DPH / ks</small></span></a><a class="recommendation fs-card" href="wireframe-produkt.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" decoding="async"><span><b class="fs-card-title">MRK AKU — stříhačka DIN lišt</b><strong>15 660 Kč</strong><small>bez DPH / ks</small></span></a></aside></div><div class="finder" id="vyber"><div class="finder-title"><span>NAJDĚTE SI</span><h2>SVOU TECHNIKU</h2></div><label><span>Kategorie</span><select id="finder-category" class="fs-field"><option value="all">Všechny kategorie</option><option value="drilling">Magnetické vrtačky</option><option value="beveling">Ukosování a odjehlení</option><option value="grinding">Brusky a leštičky</option><option value="cutting">Pily na kov</option><option value="tools">Nástroje a spotřeba</option><option value="energy">Energetika</option></select></label><label><span>Značka</span><select id="finder-brand" class="fs-field"><option value="all">Všechny značky</option><option value="nko">N.KO Machines</option><option value="alfra">ALFRA</option><option value="other">Další značky</option></select></label><a class="button dark fs-button" href="wireframe-kategorie.html">Najít produkty</a></div></div></section>
+</div><aside class="recommendations"><h2>Nejprodávanější</h2><a class="recommendation fs-card" href="wireframe-produkt.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"><span><b class="fs-card-title">HSS SILVER Ø 18 × 30 mm</b><strong>315 Kč</strong><small>bez DPH / ks</small></span></a><a class="recommendation fs-card" href="https://www.forsteel.eu/ukosovaci-system-b22-zero-230v-vc-frezovaci-hlavy-desticek-3m-kabel/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"><span><b class="fs-card-title">B22 ZERO</b><strong>24 975 Kč</strong><small>bez DPH / ks</small></span></a><a class="recommendation fs-card" href="wireframe-produkt.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"><span><b class="fs-card-title">PÁSOVEC 100</b><strong>11 500 Kč</strong><small>bez DPH / ks</small></span></a><a class="recommendation fs-card" href="wireframe-produkt.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"><span><b class="fs-card-title">ALFRA RB 35 B + sada</b><strong>20 490 Kč</strong><small>bez DPH / ks</small></span></a><a class="recommendation fs-card" href="wireframe-produkt.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" decoding="async"><span><b class="fs-card-title">MRK AKU — stříhačka DIN lišt</b><strong>15 660 Kč</strong><small>bez DPH / ks</small></span></a></aside></div><div class="finder" id="vyber"><div class="finder-title"><span>NAJDĚTE SI</span><h2>SVOU TECHNIKU</h2></div><label><span>Kategorie</span><select id="finder-category" class="fs-field">
+    <option value="all">Všechny kategorie</option>
+    <option value="drilling">Vrtačky, vrtáky a korunky</option>
+    <option value="beveling">Úkosovačky a odjehlovací nástroje</option>
+    <option value="grinding">Brusky, leštičky a brusiva</option>
+    <option value="cutting">Pily, pilové pásy a kotouče</option>
+    <option value="punching">Děrovače, razníky a matrice</option>
+    <option value="forming">Tváření a stříhání kovů</option>
+    <option value="machining">Frézky, soustruhy a závitovací nástroje</option>
+    <option value="clamping">Magnety a upínání</option>
+    <option value="electrical">Elektromontáž</option>
+    <option value="hydraulics">Hydraulika</option>
+  </select></label><label><span>Značka</span><select id="finder-brand" class="fs-field">
+    <option value="all">Všechny značky</option>
+    <option value="nko">N.KO Machines</option>
+    <option value="alfra">ALFRA</option>
+    <option value="fein">FEIN</option>
+    <option value="evolution">Evolution</option>
+    <option value="flex">FLEX</option>
+    <option value="almi">ALMI</option>
+  </select></label><a class="button dark fs-button" href="wireframe-kategorie.html">Najít produkty</a></div></div></section>
 <section class="wrap category-directory" aria-labelledby="category-directory-title">
   <h2 id="category-directory-title">Vyberte podle práce</h2>
   <ul class="category-list" role="list">
@@ -2260,7 +2287,7 @@ footer { background: #eee; color: #555; }
       <div class="product-info"><p class="product-brand"><span>ALFRA</span><span class="product-code">18400_SADA</span></p><h3><a href="wireframe-produkt.html" class="fs-link">ALFRA RB 35 B + sada</a></h3>
         <dl class="product-parameters"><div><dt>Max. Ø vrtání</dt><dd>35 mm</dd></div><div><dt>Příkon</dt><dd>1 100 W</dd></div><div><dt>Upínání</dt><dd>Weldon 19 mm</dd></div><div><dt>V balení</dt><dd>Sada vrtáků</dd></div></dl><p class="availability yes">Skladem</p>
         <div class="product-bottom"><p class="product-price"><span class="was-price"><del>24 290 Kč</del> <b>−3 800 Kč</b></span><strong>20 490 Kč</strong><span>bez DPH / ks</span></p><a class="product-cta fs-icon" href="wireframe-produkt.html" aria-label="Prohlédnout ALFRA RB 35 B + sada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-      </div></article><article class="product" data-category="tools" data-brand="nko" data-search="HSS SILVER Ø 18 × 30 mm NKO18_30 Konkrétní varianta: Ø 18 mm, pracovní hloubka 30 mm.">
+      </div></article><article class="product" data-category="drilling" data-brand="nko" data-search="HSS SILVER Ø 18 × 30 mm NKO18_30 Konkrétní varianta: Ø 18 mm, pracovní hloubka 30 mm.">
       <a class="product-image fs-card fs-card--photo" href="wireframe-produkt.html" aria-label="HSS SILVER Ø 18 × 30 mm" aria-describedby="tags-hss18">
         <span class="product-tags" id="tags-hss18"><span class="own-tag">Značka naší skupiny</span><span class="own-tag">Možnost předvedení</span></span>
         <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"></a>
@@ -2274,12 +2301,12 @@ footer { background: #eee; color: #555; }
       <div class="product-info"><p class="product-brand"><span>N.KO MACHINES</span><span class="product-code">1100.230</span></p><h3><a href="wireframe-produkt.html" class="fs-link">PÁSOVEC 100</a></h3>
         <dl class="product-parameters"><div><dt>Rozměr pásu</dt><dd>100 × 1 220 mm</dd></div><div><dt>Napájení</dt><dd>230 V</dd></div><div><dt>Výkon motoru</dt><dd>1,5 kW</dd></div></dl><p class="availability yes">Skladem</p>
         <div class="product-bottom"><p class="product-price"><span class="was-price"><del>12 500 Kč</del> <b>−1 000 Kč</b></span><strong>11 500 Kč</strong><span>bez DPH / ks</span></p><a class="product-cta fs-icon" href="wireframe-produkt.html" aria-label="Prohlédnout PÁSOVEC 100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-      </div></article><article class="product" data-category="cutting" data-brand="other" data-search="EVOLUTION S355CPS RAPTOR EV000355.N Stolní pila na kov s kotoučem na ocel v ceně.">
+      </div></article><article class="product" data-category="cutting" data-brand="evolution" data-search="EVOLUTION S355CPS RAPTOR EV000355.N Stolní pila na kov s kotoučem na ocel v ceně.">
       <a class="product-image fs-card fs-card--photo" href="wireframe-produkt.html" aria-label="EVOLUTION S355CPS RAPTOR"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"></a>
       <div class="product-info"><p class="product-brand"><span>EVOLUTION</span><span class="product-code">EV000355.N</span></p><h3><a href="wireframe-produkt.html" class="fs-link">EVOLUTION S355CPS RAPTOR</a></h3>
         <dl class="product-parameters"><div><dt>Ø kotouče</dt><dd>355 mm</dd></div><div><dt>Příkon</dt><dd>2 200 W</dd></div><div><dt>V balení</dt><dd>Kotouč na ocel</dd></div></dl><p class="availability ">Na objednávku</p>
         <div class="product-bottom"><p class="product-price"><span class="was-price"><del>12 450 Kč</del> <b>−1 260 Kč</b></span><strong>11 190 Kč</strong><span>bez DPH / ks</span></p><a class="product-cta fs-icon" href="wireframe-produkt.html" aria-label="Prohlédnout EVOLUTION S355CPS RAPTOR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-      </div></article><article class="product" data-category="energy" data-brand="other" data-search="MRK AKU — stříhačka DIN lišt MRK_AKU Akumulátorová stříhačka DIN lišt TS 35/7,5.">
+      </div></article><article class="product" data-category="electrical" data-brand="other" data-search="MRK AKU — stříhačka DIN lišt MRK_AKU Akumulátorová stříhačka DIN lišt TS 35/7,5.">
       <a class="product-image fs-card fs-card--photo" href="wireframe-produkt.html" aria-label="MRK AKU — stříhačka DIN lišt"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" alt="" class="" loading="eager" decoding="async"></a>
       <div class="product-info"><p class="product-brand"><span>N.KO TOOLS</span><span class="product-code">MRK_AKU</span></p><h3><a href="wireframe-produkt.html" class="fs-link">MRK AKU — stříhačka DIN lišt</a></h3>
         <dl class="product-parameters"><div><dt>Profil lišty</dt><dd>TS 35/7,5</dd></div><div><dt>Napájení</dt><dd>Aku</dd></div></dl><p class="availability yes">Skladem</p>
